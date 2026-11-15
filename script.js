@@ -468,7 +468,7 @@ document.addEventListener('keydown', (e) => {
 // ============================================
 // Visitor Counter
 // ============================================
-function animateCounter(element, target) {
+function animateCounter(element, target, suffix = '+') {
   let current = 0;
   const duration = 1200;
   const steps = 60;
@@ -478,9 +478,9 @@ function animateCounter(element, target) {
   const timer = setInterval(() => {
     step++;
     current = Math.min(Math.round(increment * step), target);
-    element.textContent = current.toLocaleString();
+    element.textContent = current.toLocaleString() + suffix;
     if (step >= steps) {
-      element.textContent = target.toLocaleString();
+      element.textContent = target.toLocaleString() + suffix;
       clearInterval(timer);
     }
   }, duration / steps);
@@ -490,10 +490,16 @@ function updateVisitorCount() {
   const counterEl = document.getElementById('visitorCount');
   if (!counterEl) return;
 
-  // Use localStorage for reliable persistent counting
-  let totalCount = parseInt(localStorage.getItem('djakash_total_visitors') || '0');
-  const hasVisited = sessionStorage.getItem('djakash_visited');
+  // Baseline visitors so count never starts from 1 or resets
+  const BASE_VISITORS = 1000;
 
+  // Retrieve existing visitor count or start from baseline
+  let totalCount = parseInt(localStorage.getItem('djakash_total_visitors') || '0', 10);
+  if (isNaN(totalCount) || totalCount < BASE_VISITORS) {
+    totalCount = BASE_VISITORS;
+  }
+
+  const hasVisited = sessionStorage.getItem('djakash_visited');
   if (!hasVisited) {
     // New session — increment the count
     totalCount++;
@@ -501,9 +507,7 @@ function updateVisitorCount() {
     sessionStorage.setItem('djakash_visited', 'true');
   }
 
-  // Ensure minimum display count for a new site
-  const displayCount = Math.max(totalCount, 1);
-  animateCounter(counterEl, displayCount);
+  animateCounter(counterEl, totalCount, '+');
 }
 
 // ============================================
