@@ -13,6 +13,7 @@ const tracks = [
   { name: "Dhamm Power 56", file: "audio/DHAMM POWER 56.mp3", format: "mp3", size: "9.7 MB" },
   { name: "Dhruvanthar", file: "audio/dhruvanthar.mp3", format: "mp3", size: "2.4 MB" },
   { name: "Disturbia Remix", file: "audio/Disturbia_Remix_Akash.mp3", format: "mp3", size: "3.4 MB" },
+  { name: "Kasa Kasa", file: "audio/Kasa Kasa_Akash.mp3", format: "mp3", size: "6.2 MB" },
   { name: "Made in Romania x Culik Aku Dong x Idli Dosa", file: "audio/made in romania x culik aku dong x idli dosa.820.mp3", format: "mp3", size: "1.8 MB" },
   { name: "Masth Malaika (Hindi Original)", file: "audio/Masth Malaika From Mark Hindi-320kbps.mp3", format: "mp3", size: "7.4 MB" },
   { name: "Masth Malika DJ Remix", file: "audio/Masth_Malikax Dj Remix Akash.mp3", format: "mp3", size: "4.8 MB" },
